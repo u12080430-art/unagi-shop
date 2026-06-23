@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="㋒ - 伝統の技と厳選素材で仕上げる、至高のうなぎ料理。" />
+  <title>㋒ うなぎ</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="header" id="header">
+    <a href="#" class="header__logo">㋒<span>うなぎ</span></a>
+    <nav>
+      <ul class="header__nav" id="nav">
+        <li><a href="#menu" onclick="closeMenu()">お品書き</a></li>
+        <li><a href="#store" onclick="closeMenu()">店舗情報</a></li>
+        <li><a href="#news" onclick="closeMenu()">お知らせ</a></li>
+      </ul>
+    </nav>
+    <button class="header__hamburger" id="hamburger" aria-label="メニューを開く" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero__bg-text" aria-hidden="true">UNAGI</div>
+    <div class="hero__content">
+      <p class="hero__eyebrow">Since 1952 · 創業七十余年</p>
+      <h1 class="hero__title">
+        受け継がれる<em>秘伝</em>の<br>たれ
+      </h1>
+      <p class="hero__subtitle">
+        七十余年、継ぎ足し続けた秘伝のたれ。<br>
+        職人の手で丁寧に焼き上げる、本物のうなぎをどうぞ。
+      </p>
+      <a href="#menu" class="hero__cta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        お品書きを見る
+      </a>
+    </div>
+    <div class="hero__scroll" aria-hidden="true">
+      <div class="hero__scroll-line"></div>
+      <span>SCROLL</span>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="section-inner">
+      <p class="section-label">Menu</p>
+      <h2 class="section-title fade-in">お品書き</h2>
+
+      <div class="menu-tabs">
+        <button class="menu-tab active" onclick="filterMenu('all', this)">すべて</button>
+        <button class="menu-tab" onclick="filterMenu('unagi', this)">うなぎ</button>
+        <button class="menu-tab" onclick="filterMenu('side', this)">一品料理</button>
+        <button class="menu-tab" onclick="filterMenu('drink', this)">お飲み物</button>
+      </div>
+
+      <div class="menu-grid">
+
+        <div class="menu-card fade-in" data-category="unagi">
+          <img class="menu-card__img" src="https://images.unsplash.com/photo-1763627719044-5d1d6a6b809c?w=600&h=360&fit=crop&q=80" alt="うな重 特上" loading="lazy">
+          <div class="menu-card__body">
+            <span class="menu-card__badge">看板メニュー</span>
+            <h3 class="menu-card__name">うな重 特上</h3>
+            <p class="menu-card__desc">厳選した国産うなぎを秘伝のたれで丁寧に蒲焼きに。職人の技が光る一品。</p>
+            <p class="menu-card__price">¥5,500 <span>税込</span></p>
+          </div>
+        </div>
+
+        <div class="menu-card fade-in" data-category="unagi">
+          <img class="menu-card__img" src="https://images.unsplash.com/photo-1778327564625-abda522078de?w=600&h=360&fit=crop&q=80" alt="うな重 上" loading="lazy">
+          <div class="menu-card__body">
+            <span class="menu-card__badge">人気 No.2</span>
+            <h3 class="menu-card__name">うな重 上</h3>
+            <p class="menu-card__desc">ふっくらと蒸し上げ、香ばしく焼いたうなぎ。秘伝のたれとの相性が抜群。</p>
+            <p class="menu-card__price">¥4,200 <span>税込</span></p>
+          </div>
+        </div>
+
+        <div class="menu-card fade-in" data-category="unagi">
+          <img class="menu-card__img" src="https://images.unsplash.com/photo-1778327564817-410003989323?w=600&h=360&fit=crop&q=80" alt="白焼き" loading="lazy">
+          <div class="menu-card__body">
+            <span class="menu-card__badge">通好み</span>
+            <h3 class="menu-card__name">白焼き</h3>
+            <p class="menu-card__desc">たれを使わずに焼き上げ、うなぎ本来の旨みを堪能する一品。山葵でどうぞ。</p>
+            <p class="menu-card__price">¥4,800 <span>税込</span></p>
+          </div>
+        </div>
+
+        <div class="menu-card fade-in" data-category="unagi">
+          <img class="menu-card__img" src="https://images.unsplash.com/photo-1761095596599-dd7b3bee6287?w=600&h=360&fit=crop&q=80" alt="きも焼き" loading="lazy">
+          <div class="menu-card__body">
+            <span class="menu-card__badge">限定</span>
+            <h3 class="menu-card__name">きも焼き</h3>
+            <p class="menu-card__desc">希少なうなぎの肝を串打ちし、香ばしく焼き上げました。日本酒との相性最高。</p>
+            <p class="menu-card__price">¥900 <span>税込</span></p>
+          </div>
+        </div>
+
+        <div class="menu-card fade-in" data-category="side">
+          <img class="menu-card__img" src="https://images.unsplash.com/photo-1777018712030-e96a4c9ccab4?w=600&h=360&fit=crop&q=80" alt="肝吸い" loading="lazy">
+          <div class="menu-card__body">
+            <span class="menu-card__badge">一品</span>
+            <h3 class="menu-card__name">肝吸い</h3>
+            <p class="menu-card__desc">澄んだ出汁にうなぎの肝と三つ葉を添えた上品なお吸い物。</p>
+            <p class="menu-card__price">¥550 <span>税込</span></p>
+          </div>
+        </div>
+
+        <div class="menu-card fade-in" data-category="side">
+          <img class="menu-card__img" src="https://images.unsplash.com/photo-1779443941996-ca1de40622a6?w=600&h=360&fit=crop&q=80" alt="お新香" loading="lazy">
+          <div class="menu-card__body">
+            <span class="menu-card__badge">一品</span>
+            <h3 class="menu-card__name">自家製お新香</h3>
+            <p class="menu-card__desc">毎日丁寧に漬けた季節の野菜のお新香。さっぱりとした口直しに。</p>
+            <p class="menu-card__price">¥400 <span>税込</span></p>
+          </div>
+        </div>
+
+        <div class="menu-card fade-in" data-category="drink">
+          <img class="menu-card__img" src="https://images.unsplash.com/photo-1608270586620-248524c67de9?w=600&h=360&fit=crop&q=80" alt="生ビール" loading="lazy">
+          <div class="menu-card__body">
+            <span class="menu-card__badge">お飲み物</span>
+            <h3 class="menu-card__name">生ビール</h3>
+            <p class="menu-card__desc">キンキンに冷えた生ビール。うなぎとの相性も抜群です。</p>
+            <p class="menu-card__price">¥700 <span>税込</span></p>
+          </div>
+        </div>
+
+        <div class="menu-card fade-in" data-category="drink">
+          <img class="menu-card__img" src="https://images.unsplash.com/photo-1618183479302-1e0aa382c36b?w=600&h=360&fit=crop&q=80" alt="日本酒" loading="lazy">
+          <div class="menu-card__body">
+            <span class="menu-card__badge">お飲み物</span>
+            <h3 class="menu-card__name">日本酒（一合）</h3>
+            <p class="menu-card__desc">厳選した地酒を季節ごとにご用意。白焼き・きも焼きと合わせてどうぞ。</p>
+            <p class="menu-card__price">¥800 <span>税込</span></p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="store">
+    <div class="section-inner">
+      <p class="section-label">Store Info</p>
+      <h2 class="section-title fade-in">店舗情報</h2>
+      <div class="store-grid">
+        <ul class="store-info-list">
+          <li class="store-info-item fade-in">
+            <span class="store-info-item__icon">📍</span>
+            <div>
+              <p class="store-info-item__label">住所</p>
+              <p class="store-info-item__value">〒000-0000<br>東京都〇〇区〇〇 1-2-3</p>
+            </div>
+          </li>
+          <li class="store-info-item fade-in">
+            <span class="store-info-item__icon">🕐</span>
+            <div>
+              <p class="store-info-item__label">営業時間</p>
+              <p class="store-info-item__value">11:30 〜 14:00<br>17:00 〜 20:30<br><small>※ 売り切れ次第終了</small></p>
+            </div>
+          </li>
+          <li class="store-info-item fade-in">
+            <span class="store-info-item__icon">📅</span>
+            <div>
+              <p class="store-info-item__label">定休日</p>
+              <p class="store-info-item__value">月曜日・火曜日<br><small>祝日は営業いたします</small></p>
+            </div>
+          </li>
+          <li class="store-info-item fade-in">
+            <span class="store-info-item__icon">📞</span>
+            <div>
+              <p class="store-info-item__label">電話番号</p>
+              <p class="store-info-item__value"><a href="tel:03-XXXX-XXXX" style="color:inherit;">03-XXXX-XXXX</a></p>
+            </div>
+          </li>
+          <li class="store-info-item fade-in">
+            <span class="store-info-item__icon">🚃</span>
+            <div>
+              <p class="store-info-item__label">アクセス</p>
+              <p class="store-info-item__value">〇〇線「〇〇駅」徒歩5分</p>
+            </div>
+          </li>
+        </ul>
+        <div class="store-map fade-in">
+          <div class="store-map__placeholder">
+            <span style="font-size:3rem;">🗺️</span>
+            <p>Google Maps</p>
+            <small style="color:#555;">埋め込みURLを設定してください</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="section-inner">
+      <p class="section-label">News &amp; SNS</p>
+      <h2 class="section-title fade-in">お知らせ</h2>
+      <div class="news-grid">
+        <article class="news-card fade-in">
+          <div class="news-card__meta">
+            <time class="news-card__date">2026.06.20</time>
+            <span class="news-card__tag">お知らせ</span>
+          </div>
+          <h3 class="news-card__title">土用の丑の日 特別御膳のご案内</h3>
+          <p class="news-card__body">7月19日（土）は土用の丑の日。数量限定の特別御膳をご用意しております。ご予約はお早めに。</p>
+        </article>
+        <article class="news-card fade-in">
+          <div class="news-card__meta">
+            <time class="news-card__date">2026.06.10</time>
+            <span class="news-card__tag">休業</span>
+          </div>
+          <h3 class="news-card__title">6月の臨時休業のご案内</h3>
+          <p class="news-card__body">6月28日（日）は仕入れのため臨時休業とさせていただきます。ご不便をおかけし申し訳ございません。</p>
+        </article>
+        <article class="news-card fade-in">
+          <div class="news-card__meta">
+            <time class="news-card__date">2026.04.01</time>
+            <span class="news-card__tag">お知らせ</span>
+          </div>
+          <h3 class="news-card__title">創業七十四周年を迎えました</h3>
+          <p class="news-card__body">皆様のおかげで創業七十四周年を迎えることができました。今後ともご愛顧のほどよろしくお願い申し上げます。</p>
+        </article>
+      </div>
+      <div class="sns-row">
+        <a href="#" class="sns-btn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          Instagram
+        </a>
+        <a href="#" class="sns-btn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          X (Twitter)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p class="footer__logo">㋒<span>うなぎ</span></p>
+    <ul class="footer__nav">
+      <li><a href="#menu">お品書き</a></li>
+      <li><a href="#store">店舗情報</a></li>
+      <li><a href="#news">お知らせ</a></li>
+    </ul>
+    <p class="footer__copy">&copy; 2026 ㋒うなぎ All Rights Reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
